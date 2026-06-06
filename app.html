@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book Appointment | Hasini Bridal Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Cinzel:wght@500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#FFF7FA;
+}
+/* MAIN LAYOUT */
+
+.appointment{
+min-height:100vh;
+display:flex;
+}
+
+/* LEFT IMAGE */
+
+.left-side{
+width:50%;
+background:
+linear-gradient(
+rgba(47,42,45,0.40),
+rgba(47,42,45,0.40)
+),
+url("im.png");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+}
+
+/* RIGHT FORM */
+
+.right-side{
+width:50%;
+background:#FFF7FA;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:50px;
+}
+
+.form-box{
+background:#FFFFFF;
+width:100%;
+max-width:650px;
+padding:40px;
+border-radius:25px;
+box-shadow:
+0 15px 35px rgba(0,0,0,.10),
+0 20px 50px rgba(221,182,196,.18);
+}
+
+.form-title{
+font-family:'Playfair Display',serif;
+font-size:2.2rem;
+text-align:center;
+color:#B98A9B;
+margin-bottom:30px;
+}
+
+.input-group{
+margin-bottom:20px;
+}
+
+.input-group label{
+display:block;
+margin-bottom:8px;
+font-weight:500;
+color:#4A4346;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+width:100%;
+padding:14px;
+border:1px solid #E7D7DD;
+border-radius:12px;
+outline:none;
+font-size:15px;
+background:white;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+border-color:#DDB6C4;
+}
+
+textarea{
+resize:none;
+height:120px;
+}
+
+.book-btn{
+width:100%;
+padding:15px;
+background:#DDB6C4;
+color:white;
+border:none;
+border-radius:40px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+.book-btn:hover{
+background:#B98A9B;
+}
+button{
+    margin-top: 5px;
+width:40%;
+padding:15px;
+background:#2F2A2D;
+color:white;
+border:none;
+border-radius:40px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#4A4346;
+}
+a{
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+.bg-pattern{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:url("images/gold-pattern.png");
+opacity:0.02;
+pointer-events:none;
+z-index:-1;
+}
+/* MOBILE */
+
+@media(max-width:768px){
+
+.appointment{
+flex-direction:column;
+}
+
+.left-side{
+width:100%;
+height:300px;
+}
+
+.right-side{
+width:100%;
+padding:30px 15px;
+}
+
+.form-box{
+padding:25px;
+}
+
+.form-title{
+font-size:1.8rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="appointment">
+
+<div class="left-side"></div>
+
+<div class="right-side">
+
+<div class="form-box">
+
+<h2 class="form-title">
+Book Your Appointment
+</h2>
+
+<form id="appointmentForm">
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name" placeholder="Enter your name" required>
+</div>
+
+
+<div class="input-group">
+<label>Contact Number</label>
+<input type="tel" id="phone" placeholder="Enter your phone number" required>
+</div>
+
+<div class="input-group">
+<label>Select Service</label>
+
+<select id="service" required>
+
+<option value="">Choose a Service</option>
+
+<option>Bridal Makeup</option>
+
+<option>Reception Makeup</option>
+
+<option>Engagement Makeup</option>
+
+<option>Haldi Makeup</option>
+
+<option>Sangeet Makeup</option>
+
+<option>Mehendi Makeup</option>
+
+<option>Hair Styling</option>
+
+<option>Saree Draping</option>
+
+<option>Party Makeup</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+<label>Preferred Date</label>
+<input type="date"  id="date" required>
+</div>
+
+<div class="input-group">
+<label>Preferred Time Slot</label>
+
+<select id="time" required>
+
+<option value="">Choose Time Slot</option>
+
+<option>08:00 AM</option>
+
+<option>09:00 AM</option>
+
+<option>10:00 AM</option>
+
+<option>11:00 AM</option>
+
+<option>12:00 PM</option>
+
+<option>01:00 PM</option>
+
+<option>02:00 PM</option>
+
+<option>03:00 PM</option>
+
+<option>04:00 PM</option>
+
+<option>05:00 PM</option>
+
+<option>06:00 PM</option>
+
+</select>
+
+</div>
+
+<div class="input-group">
+<label>Additional Notes</label>
+
+<textarea id="notes" placeholder="Tell us about your event, preferences, or special requests..."></textarea>
+
+</div>
+
+<button type="button" class="book-btn" onclick="sendWhatsApp()">
+Confirm Appointment
+</button>
+<button>
+<a href="services.html" class="btn-gold">Back</a>
+</button>
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<div class="bg-pattern">
+</div>
+<script>
+function sendWhatsApp(){
+
+let name =
+document.getElementById("name").value;
+
+let phone =
+document.getElementById("phone").value;
+
+let service =
+document.getElementById("service").value;
+
+let date =
+document.getElementById("date").value;
+
+let time =
+document.getElementById("time").value;
+
+let notes =
+document.getElementById("notes").value;
+
+if(
+name==="" ||
+phone==="" ||
+service==="" ||
+date==="" ||
+time==="")
+{
+alert("Please fill all required fields");
+return;
+}
+
+let message =
+"🌸 HASINI BRIDAL STUDIO APPOINTMENT 🌸%0A%0A"+
+"👤 Name: " + name + "%0A"+
+"📞 Phone: " + phone + "%0A"+
+"💄 Service: " + service + "%0A"+
+"📅 Date: " + date + "%0A"+
+"⏰ Time: " + time + "%0A"+
+"📝 Notes: " + notes;
+
+let whatsappURL =
+"https://wa.me/917793933099?text=" + message;
+
+window.open(whatsappURL,"_blank");
+}
+</script>
+</body>
+</html>
